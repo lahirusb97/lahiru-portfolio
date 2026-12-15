@@ -10,11 +10,15 @@ import bpy, sys, os
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 char_fbx, out_glb = argv[0], argv[1]
-anims, tex_size = [], 1024
+anims, tex_size, keep_mesh, keep_anim = [], 1024, True, True
 for a in argv[2:]:
     k, v = a.split("=", 1)
     if k == "tex":
         tex_size = int(v)
+    elif k == "mesh":
+        keep_mesh = v != "0"
+    elif k == "anim":
+        keep_anim = v != "0"
     else:
         anims.append((k, v))
 
@@ -34,7 +38,7 @@ if arm.animation_data:
     arm.animation_data.action = None
 arm.animation_data_create()
 
-for name, path in anims:
+for name, path in (anims if keep_anim else []):
     before_objs = set(bpy.data.objects)
     before_acts = set(bpy.data.actions)
     bpy.ops.import_scene.fbx(filepath=path)
@@ -62,12 +66,13 @@ for img in bpy.data.images:
             print("scale fail", img.name, e)
 print("IMAGES", [(i.name, tuple(i.size)) for i in bpy.data.images])
 
-# select character + meshes only and export
+# select character + meshes only and export (mesh=0 exports the skeleton + clips only)
 for o in bpy.data.objects:
     o.select_set(False)
 arm.select_set(True)
-for m in meshes:
-    m.select_set(True)
+if keep_mesh:
+    for m in meshes:
+        m.select_set(True)
 bpy.context.view_layer.objects.active = arm
 
 props = bpy.ops.export_scene.gltf.get_rna_type().properties
@@ -75,7 +80,7 @@ modes = [i.identifier for i in props["export_animation_mode"].enum_items]
 print("export_animation_mode options", modes)
 bpy.ops.export_scene.gltf(
     filepath=out_glb, export_format='GLB', use_selection=True, export_apply=False,
-    export_animations=True, export_animation_mode='NLA_TRACKS' if 'NLA_TRACKS' in modes else modes[0],
+    export_animations=keep_anim, export_animation_mode='NLA_TRACKS' if 'NLA_TRACKS' in modes else modes[0],
     export_yup=True, export_image_format='AUTO',
 )
 print("DONE", out_glb, os.path.getsize(out_glb))
