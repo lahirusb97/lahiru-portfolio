@@ -6,12 +6,15 @@
   --color-bg: #0b1a2e;
   --color-surface: #13324a;
   --color-text: #e6edf7;
-  --color-text-muted: #8a9bb4;
+  --color-text-muted: #a9b8cc;
   --color-accent: #3ee6c0;
   --color-on-accent: #062b23;
   --color-accent-text: #3ee6c0;
   --color-character: #ffb86b;
   --color-border: rgba(230, 237, 247, 0.1);
+  --glow-1: rgba(62, 230, 192, 0.23);
+  --glow-2: rgba(43, 127, 184, 0.21);
+  --vignette: rgba(0, 0, 0, 0.38);
   color-scheme: dark;
 }
 
@@ -25,6 +28,9 @@
   --color-accent-text: #8a3a20;
   --color-character: #2f7d6d;
   --color-border: rgba(31, 27, 22, 0.1);
+  --glow-1: rgba(232, 97, 60, 0.16);
+  --glow-2: rgba(47, 125, 109, 0.12);
+  --vignette: rgba(31, 27, 22, 0.07);
   color-scheme: light;
 }
 
@@ -38,6 +44,9 @@
   --color-accent-text: #c6f36b;
   --color-character: #b9b0ff;
   --color-border: rgba(238, 235, 255, 0.1);
+  --glow-1: rgba(185, 176, 255, 0.2);
+  --glow-2: rgba(124, 77, 222, 0.2);
+  --vignette: rgba(0, 0, 0, 0.42);
   color-scheme: dark;
 }
 
@@ -110,7 +119,7 @@ html {
   background: var(--color-bg);
   color: var(--color-text);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* sticky header */
+  scroll-padding-top: 6.5rem; /* floating header */
 }
 
 body {
@@ -119,6 +128,38 @@ body {
   line-height: var(--text-body--line-height);
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
+}
+
+/* ── Ambient lighting ─────────────────────────────────────────────────────
+   A soft mesh-gradient light, fixed behind everything so it stays put while
+   content scrolls. A bright core sits up and right of centre and trails
+   diagonally to the lower left; the bottom fades to deep colour.
+     • --glow-1  main light (the theme accent)
+     • --glow-2  cooler second light that gives the sweep its direction
+   Core brightness is limited so muted text keeps ≥ 4.5:1 contrast.        */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62rem 32rem at 66% 8%, var(--glow-1), transparent 74%),
+    radial-gradient(70rem 34rem at 42% 28%, var(--glow-2), transparent 76%),
+    radial-gradient(34rem 20rem at 92% 2%, var(--glow-2), transparent 70%),
+    radial-gradient(40rem 24rem at 10% 52%, var(--glow-2), transparent 72%),
+    linear-gradient(to bottom, transparent 45%, var(--vignette) 100%),
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 60%, var(--vignette) 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
@@ -249,3 +290,45 @@ time,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hero: sized from the viewport so it fits on one screen */
+.hero { --card-h: 7.5rem; }
+.hero-card-top { display: flex; }
+@media (min-width: 1024px) { .hero-card-top { display: none; } }
+@media (min-width: 1024px) and (min-height: 1000px) { .hero { --card-h: 9.75rem; } .hero-card-top { display: flex; } }
+.hero-title {
+  font-size: clamp(1.75rem, min(9vw, 5.8svh), 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.hero-lead {
+  font-size: clamp(0.9375rem, min(4.2vw, 2.5svh), 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+}
+@media (max-height: 780px) {
+  .hero { --card-h: 7.5rem; }
+}
+/* Very short desktop windows: drop the tagline and compact the cards so the stage stays visible */
+@media (max-height: 760px) and (min-width: 1024px) {
+  .hero { --card-h: 6.5rem; }
+  .hero-card-detail { display: none; }
+  .hero-lead { display: none; }
+  .hero-title { font-size: clamp(1.75rem, 5.2svh, 3.25rem); }
+}
+@media (max-height: 780px) {
+  .hero-card-stat { font-size: 0.75rem; }
+}
+@media (max-height: 760px) and (min-width: 1024px) {
+  .hero-card-stat { font-size: 0.72rem; }
+  .hero ul li a, .hero ul li div { padding: 0.5rem 0.75rem; }
+}
+
+/* Large monitors: scale the whole site (all rem-based sizes and container widths) so it doesn't sit small in the middle */
+@media (min-width: 1700px) { html { font-size: 17.5px; } }
+@media (min-width: 2200px) { html { font-size: 20px; } }
+
+/* Experience timeline: soft pulse on the current role's dot */
+@keyframes timeline-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 40%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+.timeline-pulse { animation: timeline-pulse 2.6s ease-in-out infinite; }

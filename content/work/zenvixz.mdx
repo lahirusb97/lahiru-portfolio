@@ -23,6 +23,54 @@ audit actually run. Zenvixz is the system I wanted that front desk to have.
 I'm the founder. I own product, engineering, deployment and customer onboarding, from the first conversation with a
 hotel to keeping its system running.
 
+## The product
+
+Zenvixz Hotel PMS covers a hotel's day in one system: reservations and a live room calendar, front desk and
+check-in/out, housekeeping, billing and invoicing, a channel manager, reports, and staff logins with roles. Hotels
+can ask for new features at any time, and I train the staff and support them over WhatsApp.
+
+<Video
+  src="/work/zenvixz/intro.mp4"
+  poster="/work/zenvixz/intro-poster.webp"
+  label="Zenvixz Hotel PMS intro video"
+  caption="15-second intro to the product (has sound)."
+/>
+
+<Figure
+  src="/work/zenvixz/dashboard.webp"
+  alt="Zenvixz dashboard with in-house guests, arrivals, departures, open bills, today's revenue and a seven-day occupancy chart"
+  width={1800}
+  height={1366}
+  caption="The dashboard: what needs attention today. Arrivals, departures, dirty rooms, open bills and revenue on the hotel's business date. Demo data."
+/>
+
+### Reservations and the live calendar
+
+Every room and booking on one calendar, with free rooms per night shown at a glance. Direct, phone, walk-in, Booking.com,
+Agoda, Airbnb and Expedia bookings sit side by side, colour-coded by status. You can book from an empty cell and drag a
+booking to move it.
+
+<Figure
+  src="/work/zenvixz/calendar.webp"
+  alt="Zenvixz room calendar with rooms down the side and dates across the top, bookings colour-coded by status and labelled by source"
+  width={1800}
+  height={1153}
+  caption="Room calendar with bookings from every channel, filterable by source. Demo data."
+/>
+
+### Housekeeping and front desk
+
+A live room status board that housekeeping and the front desk share: vacant clean, dirty, occupied, out of order and
+same-day turnovers, with one-tap "mark dirty / inspected / clean".
+
+<Figure
+  src="/work/zenvixz/housekeeping.webp"
+  alt="Zenvixz room status board showing each room as occupied, vacant clean or occupied-dirty, grouped by room type"
+  width={1800}
+  height={1275}
+  caption="Room status board, grouped by room type. Demo data."
+/>
+
 ## Architecture
 
 Every hotel gets **its own separate system on its own private server**, with daily backups, instead of a row in a
@@ -56,7 +104,9 @@ The fix was three rules: clean room-type mapping, clear ID links between the PMS
 **idempotency key on every incoming change**. I wrote this up in
 [A guest books one room. The PMS receives it twice.](/writing/ota-duplicate-bookings)
 
-An AI WhatsApp assistant answers guest questions and creates bookings directly in the PMS.
+An AI WhatsApp assistant answers guest questions about availability and prices from the PMS's own data, lets guests
+pick and book a room in the chat, and the reservation appears in the PMS with no manual entry. The same chat can be the
+landing point for Facebook and Instagram ads, so a click becomes a direct booking without OTA commission.
 
 <Todo>How the WhatsApp assistant works: which model/API, how a booking is confirmed, and what happens when the AI is unsure.</Todo>
 
@@ -70,8 +120,12 @@ More in [At 11:59 PM, a hotel's day is not over](/writing/hotel-business-date).
 
 ## Rollout & support
 
-Founding hotels get their own private server, free setup and data migration from their old system. I onboard each
-hotel myself and adapt the software to how it runs.
+Founding hotels (the first 10) get their own private server with daily backups, free setup, and their existing bookings
+moved in from Excel sheets or registers, so they start with real data on the calendar. Zenvixz runs in a web browser, so
+hotels use the computers, tablets and phones they already have. I onboard each hotel myself, train the staff, and stay on
+WhatsApp for support: they talk to the person who builds it, not a ticket queue.
+
+Product site: [zenvixz.com](https://www.zenvixz.com)
 
 <Pending>
 

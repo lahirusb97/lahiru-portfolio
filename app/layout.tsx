@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-theme="midnight" data-scroll-behavior="smooth">
       {/* suppressHydrationWarning: extensions like Grammarly add attributes to <body> */}
-      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} bg-page text-fg antialiased`}>
+      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} text-fg antialiased`}>
         <a
           href="#main"
           className="sr-only rounded-md bg-brand px-4 py-2 font-medium text-on-brand focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"

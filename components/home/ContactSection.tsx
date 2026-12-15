@@ -1,6 +1,6 @@
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { site } from "@/content/site";
-import Character from "@/components/character/Character";
+import Portrait from "@/components/character/Portrait";
 import CopyEmail from "./CopyEmail";
 import ContactForm from "./ContactForm";
 
@@ -49,9 +49,9 @@ export default function ContactSection() {
         </details>
       </div>
 
-      {/* Small reprise of the character (decorative here; the hero one is labelled). */}
+      {/* Photo reprise (decorative; the hero one carries the name). */}
       <div aria-hidden="true" className="hidden md:block">
-        <Character idPrefix="contact-" className="mx-auto w-full max-w-xs opacity-90" />
+        <Portrait alt="" className="w-full max-w-[18rem]" />
       </div>
     </div>
   );

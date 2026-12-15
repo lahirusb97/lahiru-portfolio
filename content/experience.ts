@@ -38,7 +38,7 @@ export const experience: Role[] = [
     title: "Associate Software Engineer",
     period: "2025 — 2026",
     bullets: [
-      "Reservation and loyalty SaaS used by 74+ restaurants across the UAE and Saudi Arabia.",
+      "Reservation and loyalty SaaS used by 74+ restaurants across the Middle East.",
       "Timezone service layer that fixed cross-country booking errors without breaking live reservations.",
       "Per-user access control (JSONB) across NestJS and Next.js; payment gateway integrations.",
     ],

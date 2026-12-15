@@ -30,13 +30,31 @@ function Figure({ src, alt, caption, width = 1600, height = 1000 }: { src: strin
   );
 }
 
+function Video({ src, poster, label, caption }: { src: string; poster: string; label: string; caption?: string }) {
+  return (
+    <figure className="my-8">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={poster}
+        aria-label={label}
+        className="aspect-video w-full rounded-lg border border-line bg-card"
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      {caption && <figcaption className="mt-2 text-small text-fg-muted">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 /** "Chose X over Y because…" trade-off block. */
 function Decision({ chose, over, children }: { chose: string; over: string; children: ReactNode }) {
   return (
     <div className="rounded-xl border border-line bg-card p-5">
       <p className="text-small">
         <span className="font-semibold text-brand-text">Chose:</span> {chose}
-        <span className="mx-2 text-fg-muted">over</span>
+        {" "}<span className="text-fg-muted">over</span>{" "}
         <span className="text-fg-muted">{over}</span>
       </p>
       <div className="mt-2 text-body">{children}</div>
@@ -57,7 +75,7 @@ function A({ href = "", children, ...rest }: ComponentProps<"a">) {
   );
 }
 
-const components: MDXComponents = { a: A, Todo, Pending, Figure, Decision };
+const components: MDXComponents = { a: A, Todo, Pending, Figure, Video, Decision };
 
 export function useMDXComponents(): MDXComponents {
   return components;

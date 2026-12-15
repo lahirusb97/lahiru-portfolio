@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes from building and running real systems: integrations, hotel software and architecture.",
+  description: "Notes from building and running hotel, clinic and restaurant software: integrations, domain modelling and architecture.",
   alternates: { canonical: "/writing" },
 };
 
@@ -13,7 +13,7 @@ export default function WritingIndex() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
       <Eyebrow>Writing</Eyebrow>
-      <h1 className="mt-3 text-h1">Notes from real projects</h1>
+      <h1 className="mt-3 text-h1">Notes from production</h1>
 
       {posts.length === 0 ? (
         <p className="mt-8 text-fg-muted">No posts published yet.</p>

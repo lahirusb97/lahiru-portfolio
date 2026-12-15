@@ -264,3 +264,30 @@ mdx-components.tsx        maps MDX elements to themed components
 | Theme switcher | Later. Midnight only at launch |
 | Content format | TS data + MDX (`@next/mdx`) |
 | `/work` index page | Yes. It gives the POS and Dhanura projects a place to go |
+
+---
+
+## 10. Typography (implemented)
+
+Measured on reference sites (Dec 2026): Brittany Chiang uses Inter 48px/700 at −0.025em with 16px/1.5 body; Josh Comeau uses 18px/1.5 body in a ~65-character column, 24px/700 subheads, uppercase labels with 2px tracking and a separate code font; Rauno Freiberg uses very large display type.
+
+**Rules**
+- One family: **Geist Sans**. **Geist Mono** only for labels, dates, tags and code.
+- Four weights: 400 body · 500 UI · 600 titles · 700 display.
+- Large text gets tighter tracking (to −0.045em) and line height (0.95–1.05); small uppercase labels get +0.14em.
+- Reading width: about 38ch for the hero lead, 48–60ch for intros, 68ch for articles.
+- `text-wrap: balance` on headings, `pretty` on paragraphs, tabular numbers for dates and metrics.
+
+**Scale** (tokens in `app/globals.css`, used as Tailwind classes)
+
+| Token | Size (mobile → desktop) | Line height | Tracking | Weight | Used for |
+|---|---|---|---|---|---|
+| `text-display` | 52 → 100px | 0.95 | −0.045em | 700 | Hero name |
+| `text-h1` | 40 → 72px | 1.02 | −0.04em | 700 | Page titles (Work, case studies) |
+| `text-h2` | 36 → 64px | 1.04 | −0.035em | 650 | Section headings, article titles |
+| `text-h3` | 22 → 28px | 1.25 | −0.025em | 600 | Card titles, hero role |
+| `text-h4` | 18px | 1.4 | −0.012em | 600 | Job titles, list titles, header name |
+| `text-lead` | 18 → 22px | 1.55 | −0.011em | 400 | Intros, about text |
+| `text-body` | 17px (articles 18px) | 1.7 | 0 | 400 | Default text |
+| `text-small` | 15px | 1.6 | 0 | 400 | Meta text, nav, buttons |
+| `text-label` | 12px mono, uppercase | 1.4 | +0.14em | 500 | Eyebrows, status, fact labels |
