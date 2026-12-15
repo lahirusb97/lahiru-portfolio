@@ -1,0 +1,47 @@
+export const metadata = {
+  title: "A guest books one room. The PMS receives it twice.",
+  summary: "Two integration traps that only show up in production when you connect a hotel PMS to Booking.com, Agoda, Airbnb and Expedia, and the three rules that fixed them.",
+  date: "2026-12-11",
+  tags: ["Integrations", "Webhooks", "Idempotency", "Hotel tech"],
+  draft: true,
+};
+
+A guest books one room on Booking.com. The hotel's system receives it twice.
+
+No error. No warning. Just two bookings for one guest, and a front desk that finds out at check-in.
+
+I'm building [Zenvixz](/work/zenvixz), a property management system (PMS) for hotels in Sri Lanka. Connecting it to
+Booking.com, Agoda, Airbnb and Expedia through a channel manager API taught me what forward-deployed engineers deal
+with every day: making software work inside a customer's real systems, not just in a demo.
+
+The API integration worked perfectly. Two traps only showed up in production.
+
+## Trap 1: messy data
+
+Room types don't map cleanly between systems. The hotel calls a room "Deluxe Sea View". One channel calls it
+"Deluxe Double, Ocean View", another lists two rate plans for the same room, and a third has a room type the hotel
+retired last year.
+
+If the mapping is guessed, bookings land on the wrong room, or on no room at all.
+
+## Trap 2: repeated messages
+
+Webhooks are delivered *at least once*, not *exactly once*. When the channel manager doesn't get a fast enough reply it
+retries, and the same booking (or the same modification) arrives again. Without protection, each delivery becomes a
+new booking.
+
+## The fix: three rules
+
+1. **Clean data mapping.** Every channel room type and rate plan is mapped explicitly to a PMS room type. An unmapped
+   booking is flagged for a person to check. It is never guessed.
+2. **Clear ID links.** Every PMS reservation stores the channel's own reservation ID, so the system can always answer
+   "have I seen this booking before?"
+3. **Idempotency keys for every incoming change.** Each webhook is identified by a key built from the channel, its
+   reservation ID and the change. If that key has already been processed, the change is acknowledged and skipped.
+
+<Todo>Add a short Go snippet of how Zenvixz stores and checks the idempotency key (your real code, simplified), and one real example of a mapping problem you hit.</Todo>
+
+## The lesson
+
+Integrations rarely fail on the code. They fail on messy data and repeated messages. Plan for both before the first
+real booking arrives.

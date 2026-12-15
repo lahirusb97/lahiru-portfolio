@@ -1,0 +1,68 @@
+export const facts = {
+  role: "Freelance engineer, end to end: requirements, build, deployment, support",
+  timeline: "Live for about 2 years",
+};
+
+<Figure src="/visionplus/visionplusfront.jpeg" alt="A Vision Plus Opticians branch" width={2048} height={1365} />
+
+<Todo>Confirm every Vision Plus photo and screenshot shows no real patient names, phone numbers or NIC numbers.</Todo>
+
+## Context
+
+Vision Plus Opticians & Eye Clinic (Pvt) Ltd runs branches in Horana, Mathugama, Aluthgama and Kalutara, plus a mobile
+bus unit. Each branch does eye tests, sells frames and lenses, sends lenses to a factory, services hearing aids and
+repairs frames.
+
+## Problem
+
+All of this was run by hand across the branches: appointments, prescriptions, stock, external lens orders, hearing-aid
+services, repairs and branch finances. Stock was coordinated over WhatsApp and Excel, so items went missing between
+branches and nobody could see the whole picture.
+
+## My role
+
+I was the only engineer: requirements with the owners, architecture, development, deployment and ongoing support.
+
+## What I built
+
+- **Patients and prescriptions at every branch.** Search by NIC, mobile or name. NIC + mobile are enforced as unique,
+  so there are no duplicate records. Every prescription change is logged with who changed it and when.
+- **Appointments that prevent no-shows.** The system checks every slot every 5 minutes. When a patient hasn't
+  arrived at their time, it sends an SMS and flags the receptionist. Double bookings are blocked.
+- **5 invoice types in one system:** factory lens orders, normal orders, frame-only, hearing aids and repairs. Each
+  has its own fields, a required advance payment, and an audit trail of every edit.
+- **Multi-branch inventory.** Item-level tracking of every frame and lens, and a 3-stage transfer workflow
+  (Initiated → In transit → Received) that replaced WhatsApp coordination.
+- **Branch finances.** Income and expenses tracked per branch.
+- **Automated service reminders** for customers, including hearing-aid follow-ups.
+
+## Integration
+
+A **webhook sends lens orders straight to the manufacturer (AOMC)**, so factory orders no longer have to be typed in
+again on the supplier's side.
+
+<Todo>How the AOMC webhook works: payload, retries, and what happens if the factory side is down.</Todo>
+
+## Architecture
+
+Django REST Framework API, React front end and PostgreSQL.
+
+<Todo>Architecture diagram plus hosting details. The old site said MySQL and Hostinger KVM, and LinkedIn says PostgreSQL. Which is right?</Todo>
+
+## Outcome
+
+The system has run in production for **about two years** across **5 locations including the mobile unit**.
+
+<Todo>Measured results. The old site claimed Rs. 5.76M recovered per year, Rs. 675K locked in unpaid orders, 60% faster order processing and 95% fewer inventory errors. Keep only the numbers you can back up, and say how you measured them.</Todo>
+
+<Pending>
+
+## What I'd change
+
+<Todo>What you'd do differently, e.g. lessons that led to Eyevixa.</Todo>
+
+## How I used AI
+
+<Todo>AI tools used, if any, and how you checked their output.</Todo>
+
+</Pending>

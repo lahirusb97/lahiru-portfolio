@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "At 11:59 PM, a hotel's day is not over",
+  summary: "Why hotel software posts every charge to a business date instead of the calendar date, and how night audit closes the day.",
+  date: "2026-12-10",
+  tags: ["Domain modelling", "Hotel tech", "Accounting"],
+  draft: true,
+};
+
+Before I wrote code, I worked guest service at a Cinnamon hotel. Today I'm building
+[Zenvixz](/work/zenvixz), a property management system for small hotels in Sri Lanka.
+
+The first thing that surprised me as a developer: **a hotel doesn't run on the calendar date. It runs on a business
+date.**
+
+## Two examples
+
+- A guest who checks in at 1:30 AM still belongs to *last night*. Their first room night is yesterday's.
+- A restaurant bill closed at 12:40 AM still counts in *yesterday's* revenue.
+
+If the system used the computer's clock, both would land on the wrong day. The daily report would no longer match the
+cash in the drawer, and the owner would stop trusting the numbers.
+
+## How Zenvixz handles it
+
+The computer's clock never decides which day a charge belongs to.
+
+- The hotel has one current **business date**.
+- Every room night, charge and payment is posted to that business date, whatever time it is.
+- **Night audit** checks the day, closes it and moves the business date forward. Until it runs, the day stays open.
+
+<Todo>Add how you store it (e.g. a business_date column on every posting plus a hotel-level current date), and what night audit checks before closing.</Todo>
+
+## The lesson
+
+It sounds like a small detail, but it decides whether the owner's daily report matches the cash in the drawer.
+
+The most important features in hotel software are often the ones you only understand after working inside a hotel.

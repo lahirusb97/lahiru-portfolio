@@ -1,0 +1,90 @@
+export const facts = {
+  role: "Founder: product, engineering, deployment and onboarding",
+  timeline: "Oct 2026 – now",
+};
+
+## Context
+
+Small and mid-size hotels in Sri Lanka usually rent hotel software that is already built. Many hotels share one big
+system, so nobody can ask for a feature that fits *their* hotel: a change for one hotel would change it for everyone.
+
+I worked guest service at a Cinnamon hotel before I wrote code, so I had seen how a front desk, housekeeping and night
+audit actually run. Zenvixz is the system I wanted that front desk to have.
+
+## Problem
+
+- Reservations, front desk, housekeeping, billing and daily reports live in different places.
+- Bookings arrive from Booking.com, Agoda, Airbnb and Expedia and have to be kept in sync by hand.
+- Guests ask questions and try to book over WhatsApp, and someone has to answer every message.
+- Off-the-shelf software can't be changed to fit how one hotel works.
+
+## My role
+
+I'm the founder. I own product, engineering, deployment and customer onboarding, from the first conversation with a
+hotel to keeping its system running.
+
+## Architecture
+
+Every hotel gets **its own separate system on its own private server**, with daily backups, instead of a row in a
+shared database. The back end is written in Go and the front end in React. The same build can also run on a computer
+inside the hotel for owners who want everything under their own roof.
+
+<Todo>Architecture diagram (hotel instance · Go API · database · channel manager · WhatsApp/LLM), and which database and hosting you use.</Todo>
+
+## Key decisions
+
+<Decision chose="One isolated system per hotel" over="one shared multi-tenant system">
+  Each hotel can get features and changes made for it, no hotel can ever see another hotel's guests, and a problem at
+  one hotel can't slow down the others. The cost is running many small systems.
+</Decision>
+
+<Decision chose="Go for the back end" over="a heavier runtime">
+  Many small systems usually means a big hosting bill. Go needs very little memory and CPU, so each hotel's PMS is
+  cheap to run and easy to look after. That is what keeps the price fair for small hotels.
+</Decision>
+
+## Integration: OTAs and WhatsApp
+
+Zenvixz connects to Booking.com, Agoda, Airbnb and Expedia through a channel manager API. The integration itself worked
+on day one. Two problems only showed up with real data:
+
+1. **Messy data.** Room types don't map cleanly from one system to another.
+2. **Repeated messages.** Webhooks and retries can deliver the same booking twice, with no error and no warning, so
+   the front desk finds out at check-in.
+
+The fix was three rules: clean room-type mapping, clear ID links between the PMS and each channel, and an
+**idempotency key on every incoming change**. I wrote this up in
+[A guest books one room. The PMS receives it twice.](/writing/ota-duplicate-bookings)
+
+An AI WhatsApp assistant answers guest questions and creates bookings directly in the PMS.
+
+<Todo>How the WhatsApp assistant works: which model/API, how a booking is confirmed, and what happens when the AI is unsure.</Todo>
+
+## Hardest challenge: the hotel's "business date"
+
+A hotel doesn't run on the calendar date. A guest who checks in at 1:30 AM still belongs to last night, and a restaurant
+bill closed at 12:40 AM still counts in yesterday's revenue. In Zenvixz the computer's clock never decides which day a
+charge belongs to. Every room night, charge and payment is posted to the hotel's **business date**, and night audit
+closes the day and moves the date forward. That's what makes the owner's daily report match the cash in the drawer.
+More in [At 11:59 PM, a hotel's day is not over](/writing/hotel-business-date).
+
+## Rollout & support
+
+Founding hotels get their own private server, free setup and data migration from their old system. I onboard each
+hotel myself and adapt the software to how it runs.
+
+<Pending>
+
+## Outcome
+
+<Todo>Number of hotels live, bookings synced through the channel manager, WhatsApp bookings created, time saved at the front desk. Only verified numbers.</Todo>
+
+## What I'd change
+
+<Todo>One or two honest things you'd do differently.</Todo>
+
+## How I used AI
+
+<Todo>Which AI tools you used to build it, what they generated, what you rejected, and how you tested it.</Todo>
+
+</Pending>

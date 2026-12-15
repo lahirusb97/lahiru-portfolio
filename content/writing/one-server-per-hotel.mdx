@@ -1,0 +1,36 @@
+export const metadata = {
+  title: "One server per hotel: why I didn't build a shared PMS",
+  summary: "Choosing an isolated system per hotel over a shared multi-tenant one, and how Go keeps that affordable for small hotels.",
+  date: "2026-12-13",
+  tags: ["Architecture", "Multi-tenancy", "Go", "Hotel tech"],
+  draft: true,
+};
+
+Most hotels can't ask for new features in the software they pay for. It's already built, and many hotels share one
+big system, so a change for one hotel would change it for everyone.
+
+I built [Zenvixz](/work/zenvixz) the other way.
+
+## Its own locked office, not a room in a shared building
+
+Each hotel gets its **own separate system**. That gives three things:
+
+1. **It can be customised.** A hotel can ask for features and changes, and they only affect that hotel's system.
+2. **Guests stay private.** No hotel can ever see another hotel's guests, because the data isn't in the same database.
+3. **Problems stay local.** A slow report or a bad import at one hotel can't slow down the others.
+
+## The obvious worry: cost
+
+Many small systems usually means a big hosting bill. So the back end is written in **Go**, with React on the front
+end. Go needs very little computer power, so each hotel's system is cheap to run and easy to look after.
+
+That's how the price can stay fair for small hotels. The same build can also run on a computer **inside the hotel**
+for owners who want everything under their own roof.
+
+<Todo>Add real numbers: memory/CPU per hotel instance, monthly server cost per hotel, and how you deploy and update many instances (scripts, Docker, systemd?).</Todo>
+
+## The trade-off
+
+A shared system is cheaper to run at large scale and easier to update all at once. An isolated system per hotel costs
+more to operate and needs good deployment tooling. For small hotels that want software fitted to how they work, I think
+the trade-off is worth it.

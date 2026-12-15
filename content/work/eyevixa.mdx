@@ -1,0 +1,52 @@
+export const facts = {
+  role: "Founder-engineer: product, build, deployment per client, support",
+  timeline: "In production for about 2 years",
+};
+
+<Todo>Confirm these screenshots are Eyevixa. They came from the old "Eye Care Practice Management SaaS (.NET)" showcase. If that .NET version was a separate product, tell me and it gets its own section or page.</Todo>
+
+<Figure src="/eyecare/prescriptionform.png" alt="Eyevixa prescription form" caption="Prescription entry." width={1293} height={970} />
+
+## Context
+
+Optical shops and eye clinics need the same things Vision Plus needed (patients, prescriptions, stock, lens factory
+orders, repairs, hearing aids) but can't each pay for a custom system. Eyevixa packages that work as a product that
+multiple clinics across Sri Lanka use.
+
+<Todo>Did Eyevixa grow out of the Vision Plus build? If so, say so here. It's a good story.</Todo>
+
+## What it does
+
+- Patient records, digital prescriptions, appointments and recall reminders
+- Multi-branch inventory with real-time stock and transfers
+- Lens factory orders, repairs and hearing-aid services, each with its own invoice type
+
+<Figure src="/eyecare/inventory-management.png" alt="Eyevixa multi-branch inventory screen" caption="Multi-branch inventory." width={1045} height={711} />
+
+## Architecture & deployment
+
+Each client gets its **own deployment on a VPS**: Django behind Gunicorn and Nginx, with TLS from Certbot. The newer
+version runs on a **Go back end**.
+
+<Decision chose="Rewriting the back end in Go" over="staying on Django">
+  Each clinic has its own deployment, so the cost of every server is multiplied by the number of clients. Go's small
+  memory footprint keeps running costs very low per client.
+</Decision>
+
+<Todo>How you migrated from Django to Go without breaking live clinics, and the before/after server cost or memory use.</Todo>
+
+<Pending>
+
+## Outcome
+
+<Todo>Number of clinics, branches or users, and how long each has run. Verified numbers only.</Todo>
+
+## What I'd change
+
+<Todo>One or two honest lessons.</Todo>
+
+## How I used AI
+
+<Todo>AI tools used during the Go rewrite, and how you checked their output.</Todo>
+
+</Pending>
