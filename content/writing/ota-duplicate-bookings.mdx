@@ -39,7 +39,27 @@ new booking.
 3. **Idempotency keys for every incoming change.** Each webhook is identified by a key built from the channel, its
    reservation ID and the change. If that key has already been processed, the change is acknowledged and skipped.
 
-<Todo>Add a short Go snippet of how Zenvixz stores and checks the idempotency key (your real code, simplified), and one real example of a mapping problem you hit.</Todo>
+Here is how rule 2 looks in the database. A channel's booking id is only unique per connection, so that pair is made
+unique, and a second delivery updates the row it already has instead of creating a new one:
+
+```sql
+INSERT INTO channel_booking (connection_id, remote_booking_id, channel_status, payload, ...)
+VALUES (...)
+ON CONFLICT (connection_id, remote_booking_id) DO UPDATE
+SET channel_status = EXCLUDED.channel_status,
+    payload        = EXCLUDED.payload,
+    last_synced_at = now();
+```
+
+Two more things came from real data:
+
+- **Same payload, different spacing.** Two deliveries can carry the same data with the keys in a different order. I
+  compare them after parsing the JSON, not as text, so a retry is recognised as a retry.
+- **Cancelled before it arrived.** An event can arrive out of order: the "cancelled" message before the "created" one.
+  The system records that the booking was cancelled, so a late "created" message cannot bring it back.
+
+Inside the importer, each booking is also taken under a database lock, so two processes can never import the same booking
+at the same moment.
 
 ## The lesson
 

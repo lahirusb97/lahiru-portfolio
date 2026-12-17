@@ -28,7 +28,17 @@ The computer's clock never decides which day a charge belongs to.
 - Every room night, charge and payment is posted to that business date, whatever time it is.
 - **Night audit** checks the day, closes it and moves the business date forward. Until it runs, the day stays open.
 
-<Todo>Add how you store it (e.g. a business_date column on every posting plus a hotel-level current date), and what night audit checks before closing.</Todo>
+In the database it is simple. The hotel settings hold one current business date, and only night audit can change it.
+Every posting table (room nights, charges, payments and refunds among them) has a `business_date` column that cannot
+be empty, so nothing can be recorded without belonging to a day. Night audit is stored per date and a date can only be
+audited once.
+
+Night audit will not close a day that still has arrivals who were not checked in, cancelled or confirmed as no-shows. It
+posts the night's room charges for everyone in the house, then moves the date forward.
+
+The front desk's own "today" follows the business date, not the clock. At 00:30 a guest arriving is still "tonight's"
+arrival. If the audit is late, a red banner appears: one day behind after 6 AM, or two or more days behind at any time.
+Things that really follow the clock, like a late check-out fee, still use the calendar date.
 
 ## The lesson
 

@@ -77,7 +77,16 @@ Every hotel gets **its own separate system on its own private server**, with dai
 shared database. The back end is written in Go and the front end in React. The same build can also run on a computer
 inside the hotel for owners who want everything under their own roof.
 
-<Todo>Architecture diagram (hotel instance · Go API · database · channel manager · WhatsApp/LLM), and which database and hosting you use.</Todo>
+What each hotel's system is made of:
+
+- **Back end:** Go with the standard `net/http` and the `chi` router. Database access is `pgx` with `sqlc`, so every query is plain SQL that is checked when the code is built.
+- **Database:** PostgreSQL 18, with 35 migrations that record how the schema grew. Ids are UUIDv7.
+- **Front end:** React (Vite, shadcn/ui, TanStack Query), with live updates over a WebSocket so the front desk sees a change the moment it happens.
+- **Hosting:** a plain VPS with systemd, Nginx and a free Let's Encrypt certificate. One script sets a server up (Go, Node, PostgreSQL, the service, HTTPS and a daily backup that keeps 14 days). A second script updates it: back up, pull, migrate, build, restart, then check health and login.
+- **Modules:** reservations and a room calendar, front desk, housekeeping, guests, billing with night audit, restaurant and bar orders with a kitchen queue, recipes and stock, reports, and the channel manager connection.
+- **Rules that protect the money:** payments, refunds, check-in/out and night audit only run once per request key, every change is written to an audit log in the same transaction, and money is never stored as a float.
+
+<Todo>Architecture diagram image (hotel instance · Go API · PostgreSQL · channel manager · WhatsApp/LLM).</Todo>
 
 ## Key decisions
 
@@ -93,8 +102,10 @@ inside the hotel for owners who want everything under their own roof.
 
 ## Integration: OTAs and WhatsApp
 
-Zenvixz connects to Booking.com, Agoda, Airbnb and Expedia through a channel manager API. The integration itself worked
-on day one. Two problems only showed up with real data:
+Zenvixz connects to Booking.com, Agoda, Airbnb and Expedia through a channel manager API (ZimmerStack, with an Aiosell
+connection alongside it). I tested it against the channel manager's sandbox: a full audit of 8,008 room nights found
+0 mismatches between the PMS and the channel, and a simulated OTA booking was imported, changed and cancelled with
+availability agreeing on both sides. The integration itself worked on day one. Two problems only showed up with real data:
 
 1. **Messy data.** Room types don't map cleanly from one system to another.
 2. **Repeated messages.** Webhooks and retries can deliver the same booking twice, with no error and no warning, so

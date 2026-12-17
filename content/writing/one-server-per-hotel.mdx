@@ -27,7 +27,13 @@ end. Go needs very little computer power, so each hotel's system is cheap to run
 That's how the price can stay fair for small hotels. The same build can also run on a computer **inside the hotel**
 for owners who want everything under their own roof.
 
-<Todo>Add real numbers: memory/CPU per hotel instance, monthly server cost per hotel, and how you deploy and update many instances (scripts, Docker, systemd?).</Todo>
+Deployment is deliberately boring. There is no Docker. Each hotel's server is set up by one script (Go, Node,
+PostgreSQL, a systemd service, Nginx, a free HTTPS certificate and a daily backup that keeps 14 days). Updating is one
+command that backs up first, pulls the code, runs the database migrations, builds, restarts the service, and then checks
+that the app is healthy and a login works. Because the steps are the same everywhere, the hundredth hotel is no harder
+than the second.
+
+<Todo>Real numbers: memory and CPU per hotel instance, and the monthly server cost per hotel.</Todo>
 
 ## The trade-off
 
